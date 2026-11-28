@@ -1,0 +1,15 @@
+# Build artifacts
+*.o
+*.bak
+*.zip
+
+# Duplicate binary inside the build tree (the usable one is SRC/bladegps.exe)
+SRC/_bladegps_src/bladeGPS-master/bladegps.exe
+SRC/_bladegps_src/bladeGPS-master/gtest*
+
+# Downloaded / temporary data
+_dl_rinex/
+_bladegps_src/bg.zip
+
+# Large generated IQ files (regenerate with gps-sdr-sim if needed)
+*.bin
