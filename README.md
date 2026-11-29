@@ -5,6 +5,10 @@ It computes a GPS signal mathematically on the fly (no pre-recorded IQ file) and
 it straight to the bladeRF, so a GNSS receiver under test reports the position you set in
 the config.
 
+<p align="center">
+  <img src="pic/bladerf.png" alt="bladeRF" width="640">
+</p>
+
 Built on top of [gps-sdr-sim](https://github.com/osqzss/gps-sdr-sim) and
 [bladeGPS](https://github.com/osqzss/bladeGPS).
 
