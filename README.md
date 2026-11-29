@@ -228,3 +228,30 @@ C:\github\BladeGNSS\
     gps-sdr-sim.exe      offline IQ-file generator (optional)
     _bladegps_src\       patched bladeGPS source
 ```
+
+# Similar projects & alternatives
+
+BladeGNSS (this repo) is built on top of **gps-sdr-sim** and **bladeGPS**. Below are
+the main open-source projects in the same family — GNSS signal *generators* that
+feed a software-defined radio — plus a couple of related tools. Most of them share
+the same `gps-sdr-sim` core and mainly differ in **which SDR they target**, whether
+they transmit **in real time** or only to a file, and **how many constellations**
+they support.
+
+## At a glance
+
+| Project | Hardware | Real-time? | Constellations |
+|---------|----------|-----------|----------------|
+| **▶ CAN TRANSMIT DIRECTLY (real-time to SDR)** | | | |
+| **bladeGPS** (this) | bladeRF | ✅ yes | GPS L1 |
+| [**bladeGPS**](https://github.com/osqzss/bladeGPS) (upstream) | bladeRF | ✅ yes | GPS L1 |
+| [**multi-sdr-gps-sim**](https://github.com/Mictronics/multi-sdr-gps-sim) | HackRF, ADALM-Pluto | ✅ yes | GPS L1 |
+| [**LimeGPS**](https://github.com/bkerler/LimeGPS) | LimeSDR | ✅ yes | GPS L1 |
+| [**LimeGPSRemote**](https://github.com/tseiman/LimeGPSRemote) | LimeSDR | ✅ + HTTP control | GPS L1 |
+| [**gps-sdr-sim-realtime**](https://github.com/shengbinzhou/gps-sdr-sim-realtime) | like base, but realtime | ✅ yes | GPS L1 |
+| **Galileo-SDR-SIM** | HackRF / LimeSDR / USRP | ✅ yes | Galileo only |
+| **⛔ CANNOT TRANSMIT BY ITSELF (file only, or a receiver)** | | | |
+| [**gps-sdr-sim**](https://github.com/osqzss/gps-sdr-sim) (base) | file → any SDR (external player) | ❌ file only | GPS L1 |
+| [**SignalSim**](https://github.com/ffnull/SignalSim) | file (IQ `.bin`) → HackRF / Pluto / USRP (external player) | ❌ file only (realtime on roadmap) | GPS (32 SV): L1CA/L1C/L2C/L5<br>BeiDou (63 SV): B1C/B1I/B2a/B2b/B3I<br>Galileo (36 SV): E1/E5a/E5b/E6<br>GLONASS (24 SV): G1/G2<br>Bands: L1/L2/L5, B1/B2/B3, E1/E5/E6, G1/G2<br>QZSS/IRNSS reserved; some signals (L1P/L2P, E5 AltBOC…) need a commercial license |
+| other forks ([Mictronics](https://github.com/Mictronics/gps-sdr-sim), [FrankBuss](https://github.com/FrankBuss/gps-sdr-sim), [dcaruso](https://github.com/dcaruso/gps-sdr-sim), [gps-sim](https://gitee.com/spdh/gps-sim)) | various | varies (mostly file) | GPS L1 |
+| [**gnss-sdr**](https://github.com/gnss-sdr/gnss-sdr) | any SDR as RX input | — (a *receiver*, not a generator) | GPS + GLONASS + Galileo + BeiDou (decodes, does not transmit) |
