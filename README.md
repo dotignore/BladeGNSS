@@ -8,11 +8,10 @@ the config.
 Built on top of [gps-sdr-sim](https://github.com/osqzss/gps-sdr-sim) and
 [bladeGPS](https://github.com/osqzss/bladeGPS).
 
+> 📖 **How the program works (deep dive):**
+> [English](README_src_eng.md) · [Українською](README_src_ukr.md)
+
 ---
-
-## ⚠️ Important — conducted testing only
-
-A GPS simulator must be connected to the receiver **by cable**:
 
 ```
 bladeRF TX  ->  attenuator (30-60 dB)  ->  coax  ->  receiver RF input
@@ -174,20 +173,20 @@ with enough C/N0, a position fix at the configured coordinates.
 The ~2 MHz wide GPS signal from the bladeRF, seen in SDR++ centered on 1575.42 MHz
 (broad hump above the noise floor, bright waterfall):
 
-![GPS signal in SDR++](pic/sdrpp.png)
+<img src="pic/sdrpp.png" alt="GPS signal in SDR++" width="640">
 
 Receiver GNSS status - **3D fix**, 9 satellites in use with strong SNR. The PRNs match
 the simulated constellation:
 
-![Receiver GNSS status, 3D fix](pic/01.png)
+A **3D fix** on the receiver (left, PRNs matching the simulated constellation),
+the reported position **48°11'17.9" N, 16°22'36.1" E (Vienna)** (center), and
+Google Maps placing the device at those coordinates (right):
 
-The receiver reports the configured position - **48°11'17.9" N, 16°22'36.1" E (Vienna)**:
-
-![Reported position: Vienna](pic/02.png)
-
-Google Maps places the device at the configured coordinates in Vienna:
-
-![Google Maps shows Vienna](pic/03.png)
+<p align="center">
+  <img src="pic/01.png" alt="Receiver GNSS status, 3D fix" height="600">
+  <img src="pic/02.png" alt="Reported position: Vienna" height="600">
+  <img src="pic/03.png" alt="Google Maps shows Vienna" height="600">
+</p>
 
 ---
 
