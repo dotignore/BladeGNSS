@@ -5,10 +5,6 @@ It computes a GPS signal mathematically on the fly (no pre-recorded IQ file) and
 it straight to the bladeRF, so a GNSS receiver under test reports the position you set in
 the config.
 
-<p align="center">
-  <img src="pic/bladerf.png" alt="bladeRF" width="640">
-</p>
-
 Built on top of [gps-sdr-sim](https://github.com/osqzss/gps-sdr-sim) and
 [bladeGPS](https://github.com/osqzss/bladeGPS).
 
@@ -21,10 +17,12 @@ Built on top of [gps-sdr-sim](https://github.com/osqzss/gps-sdr-sim) and
 bladeRF TX  ->  attenuator (30-60 dB)  ->  coax  ->  receiver RF input
 ```
 
-**No antennas.** Broadcasting GPS over the air interferes with every receiver in range
-(phones, cars, aviation, emergency services) and is illegal in most countries on the
-protected L1 band. Use a cable and an attenuator, or a shielded enclosure. This project
-is for bench testing your own receiver only.
+Connect the cable to the **TX1** SMA port of the bladeRF (the top connector on the
+RF side). The other three ports (RX1, RX2, TX2) are not used.
+
+<p align="center">
+  <img src="pic/antenna_port.png" alt="Where to connect: bladeRF TX1 port -> attenuator -> coax -> receiver" width="640">
+</p>
 
 ---
 
